@@ -32,6 +32,7 @@ const structuredData = isHome ? {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {isHome && <meta name="google-site-verification" content="sHfBWIoCUOYFXJ3b0ulN8jp9jpD8SEW5Wpxvlk-UABA" />}
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" />
     <meta property="og:type" content={isHome ? 'profile' : 'website'} />
