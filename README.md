@@ -1,63 +1,22 @@
-# Astro Starter Kit: Blog
+# velopercat 포트폴리오
+
+Astro로 만든 정적 포트폴리오입니다. 첫 프로젝트는 범양냉방코리아 웹사이트의 XE → Astro 전환입니다.
+
+## 로컬 개발
 
 ```sh
-pnpm create astro@latest -- --template blog
+pnpm install
+pnpm astro dev --background
+pnpm astro dev status
+pnpm astro dev logs
+pnpm astro dev stop
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+`pnpm build`로 정적 사이트를 생성합니다. 결과물은 `dist/`에 저장됩니다.
 
-Features:
+## 구성
 
-- ✅ Minimal styling (make it your own!)
-- ✅ 100/100 Lighthouse performance
-- ✅ SEO-friendly with canonical URLs and Open Graph data
-- ✅ Sitemap support
-- ✅ RSS Feed support
-- ✅ Markdown & MDX support
-
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-├── public/
-├── src/
-│   ├── assets/
-│   ├── components/
-│   ├── content/
-│   ├── layouts/
-│   └── pages/
-├── astro.config.mjs
-├── README.md
-├── package.json
-└── tsconfig.json
-```
-
-Astro looks for `.astro` or `.md` files in the `src/pages` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-The `src/content` directory contains "collections" of related Markdown and MDX documents. Use `getCollection()` to retrieve posts from `src`, and type-check your frontmatter using an optional schema. See [Astro's Content Collections docs](https://docs.astro.build/en/guides/content-collections/) to learn more.
-
-Any static assets, like images, can be placed in the `public` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `pnpm install`             | Installs dependencies                            |
-| `pnpm dev`             | Starts local dev server at `localhost:4321`      |
-| `pnpm build`           | Build your production site to `./dist/`          |
-| `pnpm preview`         | Preview your build locally, before deploying     |
-| `pnpm astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `pnpm astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Check out [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
-
-## Credit
-
-This theme is based off of the lovely [Bear Blog](https://github.com/HermanMartinus/bearblog/).
+- `src/pages/index.astro` — 프로젝트 개요와 작업 내용
+- `src/components/Comparison.astro` — 8개 화면의 전후 비교 및 확대
+- `src/styles/global.css` — 반응형 레이아웃과 공통 스타일
+- `public/bumyang/` — v1 저장 HTML과 v2 정적 빌드를 폭 1440px로 캡처한 전체 화면, 미리보기 및 이전 모바일 검수 화면

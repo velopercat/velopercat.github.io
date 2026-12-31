@@ -1,0 +1,109 @@
+---
+const views = [
+  { name: '홈 화면', slug: 'home', heights: [1185, 2940], descriptions: ['제품 슬라이드와 고객상담 안내', '시공 현장 사진과 제품군별 바로가기'] },
+  { name: '제품 상세', slug: 'product', heights: [1812, 4034], descriptions: ['왼쪽 분류 메뉴와 공기조화기 설명', '사양표와 카탈로그, 관련 시공사례 링크'] },
+  { name: '시공사례', slug: 'projects', heights: [2931, 15520], descriptions: ['게시 순서로 나열한 현장 사진', '설비별로 묶은 사례와 관련 제품 링크'] },
+  { name: '사례 상세', slug: 'case', heights: [14108, 2680], descriptions: ['덕양구청 교체 공사 사진을 세로로 나열한 본문', '같은 현장 사진 10장을 모은 갤러리'] },
+  { name: '납품실적', slug: 'deliveries', heights: [1999, 58159], descriptions: ['현장명과 제품명을 나열한 게시판', '현장명·제품명 검색과 분류별 건수, 제품 링크'] },
+  { name: '기술자료', slug: 'resources', heights: [1556, 6032], descriptions: ['자료 제목 위주의 게시판', 'PDF 미리보기와 제품별 분류, 검색창'] },
+  { name: '견적문의', slug: 'contact', heights: [1810, 3061], descriptions: ['고객지원 메뉴의 온라인 문의 양식', '연락처 안내와 필수·선택 항목을 구분한 양식'] },
+  { name: '회사소개', slug: 'company', heights: [1397, 3172], descriptions: ['배너 아래에 배치한 인사말', '제목과 본문을 두 열로 나눈 인사말'] },
+];
+// Split tall screenshots into strips to stay within WebP and browser image limits.
+const stripHeight = 4800;
+const versions = ['AS-IS', 'TO-BE'];
+---
+<section class="comparison" aria-label="리뉴얼 전후 비교">
+  {views.map(({name, slug, heights, descriptions}, index) => (
+    <div class="pair" id={slug} style={`--duration: ${Math.max(9000, (Math.max(...heights) - 960) * 4)}ms`} hidden={index !== 0}>
+      {versions.map((label, i) => (
+        <div class="version">
+          <div class="label">{label} <span>v{i + 1}</span></div>
+          <button class="browser" aria-label={label + ' ' + name + ' 확대'}>
+            <span class="bar">
+              <i></i><i></i><i></i>
+              <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
+            </span>
+            <span class="viewport">
+              <span class="track" style={`--offset: ${100 * (960 / heights[i] - 1)}%`}>
+                {Array.from({ length: Math.ceil(heights[i] / stripHeight) }, (_, part) => (
+                  <img width="720" height={Math.round(Math.min(stripHeight, heights[i] - part * stripHeight) / 2)}
+                    src={`/bumyang/${slug}-v${i+1}-${part}-preview.webp`}
+                    data-full={`/bumyang/${slug}-v${i+1}-${part}.webp`}
+                    loading={index === 0 ? 'eager' : 'lazy'}
+                    alt={part === 0 ? name + ' · ' + descriptions[i] : ''} />
+                ))}
+              </span>
+            </span>
+          </button>
+        </div>
+      ))}
+      <span class="arrow" aria-hidden="true">
+        <svg width="25" height="25" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+      </span>
+    </div>
+  ))}
+  <div class="switch" role="group" aria-label="비교 화면 선택">
+    {views.map(({name, slug}, i) => (
+      <button aria-controls={slug} aria-pressed={i === 0}>
+        <img src={`/bumyang/${slug}-thumb.webp`} width="270" height="180" alt="" />
+        {name}
+      </button>
+    ))}
+  </div>
+</section>
+<dialog aria-label="화면 확대">
+  <form method="dialog"><strong></strong>
+    <div class="versions" role="group" aria-label="확대할 버전">
+      {versions.map(version => <button type="button">{version}</button>)}
+    </div>
+    <button aria-label="닫기"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></form>
+  <div class="zoom" tabindex="0" role="region" aria-label="전체 화면 스크롤"></div>
+</dialog>
+<script>
+  const gallery = document.querySelector<HTMLElement>('.comparison')!;
+  const controls = gallery.querySelectorAll<HTMLButtonElement>('.switch button');
+  const dialog = document.querySelector('dialog')!;
+  const zoom = dialog.querySelector<HTMLElement>('.zoom')!;
+  const versions = dialog.querySelectorAll<HTMLButtonElement>('.versions button');
+  let active = gallery.querySelector<HTMLElement>('.pair:not([hidden])')!;
+  controls.forEach(button => button.addEventListener('click', () => {
+    if (button.getAttribute('aria-pressed') === 'true') return;
+    controls.forEach(control => control.setAttribute('aria-pressed', String(control === button)));
+    active.hidden = true;
+    active = document.getElementById(button.getAttribute('aria-controls')!)!;
+    active.hidden = false;
+  }));
+
+  function showVersion(index: number) {
+    const track = active.querySelectorAll('.track')[index];
+    versions.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+    zoom.replaceChildren(...Array.from(track.querySelectorAll('img'), preview => {
+      const image = new Image();
+      image.width = 1440;
+      image.height = Number(preview.getAttribute('height')) * 2;
+      image.alt = preview.alt;
+      image.loading = 'lazy';
+      image.src = preview.dataset.full!;
+      return image;
+    }));
+    zoom.scrollTo(0, 0);
+  }
+
+  versions.forEach((button, i) => button.addEventListener('click', () => showVersion(i)));
+  gallery.querySelectorAll('.pair').forEach(pair => {
+    pair.querySelectorAll('.browser').forEach((button, i) => {
+      button.addEventListener('click', () => {
+        dialog.querySelector('strong')!.textContent = gallery.querySelector('.switch [aria-pressed="true"]')!.textContent;
+        dialog.showModal();
+        showVersion(i);
+      });
+    });
+  });
+  dialog.addEventListener('close', () => {
+    zoom.replaceChildren();
+  });
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog) dialog.close();
+  });
+</script>
