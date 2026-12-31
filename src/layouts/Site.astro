@@ -1,5 +1,5 @@
 ---
-import { profile, portfolio } from '../data/site';
+import { profile, portfolio, bumyang } from '../data/site';
 import '../styles/global.css';
 
 interface Props {
@@ -10,7 +10,7 @@ interface Props {
 const { title, description, page } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const isHome = page === 'home';
-const image = new URL(isHome ? '/profile-share.png' : '/bumyang-share.webp', Astro.site);
+const image = new URL(isHome ? '/profile-share.png' : bumyang.image, Astro.site);
 const structuredData = isHome ? {
   '@context': 'https://schema.org',
   '@type': 'ProfilePage',
@@ -18,7 +18,7 @@ const structuredData = isHome ? {
   mainEntity: { '@type': 'Person', name: profile.name, description, url: canonical.href, sameAs: [profile.github] },
 } : {
   '@context': 'https://schema.org',
-  '@type': 'WebPage',
+  '@type': 'CollectionPage',
   name: portfolio.title,
   description,
   url: canonical.href,

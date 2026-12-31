@@ -14,6 +14,26 @@ export const profile = {
 
 export const portfolio = {
   path: '/portfolio/',
+  title: '포트폴리오',
+  description: '범양냉방코리아 웹사이트 리뉴얼과 자체 제작 서비스 allof.kr을 소개합니다.',
+};
+
+export const bumyang = {
+  anchor: 'project',
+  category: '웹사이트 리뉴얼',
   title: '범양냉방코리아 웹사이트 리뉴얼',
   description: '범양냉방코리아 웹사이트를 개편해 제품 사양과 시공사례를 찾기 쉽게 만들고, 관리자가 한 곳에서 실적을 갱신할 수 있도록 했습니다.',
+  image: '/bumyang-share.webp',
 };
+
+export const allof = {
+  anchor: 'services',
+  category: '제작 서비스',
+  title: 'allof.kr · 모든것 아카이브',
+  description: '한국의 문화와 일상 정보를 주제별로 정리하는 아카이브를 기획·제작하고 운영합니다.',
+  image: '/allof-share.webp',
+  url: 'https://allof.kr/',
+  datingUrl: 'https://dating.allof.kr/',
+};
+
+export const projects = [bumyang, allof];
