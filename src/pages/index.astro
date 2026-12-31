@@ -1,121 +1,38 @@
 ---
-import Comparison from '../components/Comparison.astro';
-import '../styles/global.css';
-
-const description = '범양냉방코리아 웹사이트를 개편해 제품 사양과 시공사례를 찾기 쉽게 만들고, 관리자가 한 곳에서 실적을 갱신할 수 있도록 했습니다.';
+import Site from '../layouts/Site.astro';
+import { profile, portfolio } from '../data/site';
 ---
-<!doctype html>
-<html lang="ko">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content={description} />
-    <link rel="icon" href="/favicon.svg" />
-    <title>범양냉방코리아 웹사이트 리뉴얼 | velopercat</title>
-  </head>
-  <body id="top">
-    <header>
-      <nav class="wrap" aria-label="주요 메뉴">
-        <a class="brand" href="/"><img src="/favicon.svg" width="34" height="34" alt="" />velopercat</a>
-        <a class="current" href="#project" aria-current="page">Portfolio</a>
-        <a class="github" href="https://github.com/velopercat" target="_blank" rel="noopener">
-          GitHub
-          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
-        </a>
-      </nav>
-    </header>
-    <main class="wrap" id="project">
-      <section class="intro" aria-labelledby="title">
+<Site title="velopercat | 업무 자동화 · 웹사이트 제작 및 리모델링" description={profile.description} page="home">
+  <main class="wrap profile">
+    <section class="profile-intro" aria-labelledby="title">
+      <div>
+        <h1 id="title">{profile.name}</h1>
+        <p>{profile.description}</p>
+      </div>
+      <div class="contact-links" aria-label="프로젝트 문의">
+        <a href={'mailto:' + profile.email}><span>이메일</span>{profile.email} <span aria-hidden="true">↗</span></a>
+        <a href={profile.kakao}><span>카카오톡</span>오픈채팅으로 문의 <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+    <section class="profile-services" aria-labelledby="services">
+      <h2 id="services">의뢰할 수 있는 일</h2>
+      <ul>
+        {profile.services.map(service => (
+          <li><h3>{service.name}</h3><p>{service.description}</p></li>
+        ))}
+      </ul>
+      <p class="design-scope">{profile.designScope}</p>
+    </section>
+    <section class="featured" aria-labelledby="featured">
+      <h2 id="featured">포트폴리오</h2>
+      <a href={portfolio.path} class="project-card">
+        <img src="/bumyang-share.webp" width="1200" height="630" alt="" loading="lazy" />
         <div>
-          <div class="kicker">PROJECT 01 <span></span> <span class="period"><time datetime="2026-12-29">2026.12.29</time>–<time datetime="2026-12-31">12.31</time> · 약 11시간</span></div>
-          <h1 id="title">범양냉방코리아</h1>
-          <p>산업용 냉동·공조 기업 웹사이트 리뉴얼</p>
+          <h3>{portfolio.title}</h3>
+          <p>{portfolio.description}</p>
+          <span>프로젝트 보기 <span aria-hidden="true">→</span></span>
         </div>
-        <a class="visit" href="https://bumyangkorea.com/" target="_blank" rel="noopener">
-          사이트 방문
-          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
-        </a>
-      </section>
-      <Comparison />
-      <section class="impact" aria-labelledby="impact">
-        <h2 id="impact">사이트 품질과 마케팅 개선</h2>
-        <p>제품 상세 27개를 전수 비교했습니다. 사양을 읽고 바로 전화하거나 구매처로 이동할 수 있도록 제품 페이지를 바꿨습니다.</p>
-        <dl class="metrics">
-          <div>
-            <dt>이미지 alt 속성 누락</dt>
-            <dd>108 <span>→</span> <strong>0건</strong></dd>
-          </div>
-          <div>
-            <dt>제목이 있는 HTML 사양표 제공</dt>
-            <dd>0 <span>→</span> <strong>26개 페이지</strong></dd>
-          </div>
-          <div>
-            <dt>전화 걸기 링크 제공</dt>
-            <dd>0 <span>→</span> <strong>27개 페이지</strong></dd>
-          </div>
-          <div>
-            <dt>스마트스토어 연결</dt>
-            <dd>0 <span>→</span> <strong>27개 페이지</strong></dd>
-          </div>
-        </dl>
-        <div class="marketing">
-          <div>
-            <h3>검색 최적화(SEO)와 링크 공유</h3>
-            <p>주요 화면 8개 중 검색용 설명을 제공하는 화면은 2개에서 8개로, 링크 공유용 이미지를 제공하는 화면도 2개에서 8개로 늘었습니다. 구글과 네이버에 공개 주소 261개를 담은 사이트맵을 제출하고, GA4에서 실시간 방문을 확인했습니다.</p>
-          </div>
-          <div>
-            <h3>AI가 제품 정보를 찾기 쉽도록</h3>
-            <p>AI가 읽을 수 있는 텍스트 안내서 두 개를 공개했습니다. <a href="https://bumyangkorea.com/v2/llms.txt" target="_blank" rel="noopener">llms.txt</a>에는 제품 27종의 용도와 상세 페이지 링크를, <a href="https://bumyangkorea.com/v2/llms-full.txt" target="_blank" rel="noopener">llms-full.txt</a>에는 모델별 사양과 시공사례, 납품실적, 기술자료를 모았습니다.</p>
-          </div>
-          <div>
-            <h3>모델을 선택해 바로 견적 문의</h3>
-            <p>기존 제품 페이지에서는 연락처를 확인하거나 공통 문의 양식으로 이동해야 했습니다. 이제 팬코일유니트, 항온항습기, 소형 냉동기 사양표에서 문의를 누르면 모델명과 수량·설치 지역을 적을 양식이 이메일에 자동으로 채워집니다.</p>
-          </div>
-        </div>
-        <details>
-          <summary>비교 기준과 측정 범위</summary>
-          <p>v1 PC 화면과 v2 정적 빌드의 HTML에서 이미지 alt 속성 누락 건수와 표 제목(caption), 전화 링크, 네이버 스마트스토어 링크가 있는 제품 페이지 수를 집계했습니다. 검색·공유 항목은 비교 갤러리 8개 화면의 비어 있지 않은 메타 설명과 Open Graph 이미지를 기준으로 삼았습니다. 검색 순위, AI 답변 노출 빈도, 방문자 수와 문의 전환율의 변화는 측정하지 않았습니다.</p>
-        </details>
-      </section>
-      <section class="overview" aria-labelledby="overview">
-        <h2 id="overview">프로젝트 개요</h2>
-        <div>
-          <p>시설관리 담당자가 교체할 장비의 사양을 확인하고 비슷한 시공 현장을 찾아볼 수 있도록 범양냉방코리아 웹사이트를 개편했습니다. 기존 사이트를 운영하면서 새 화면을 만들고, 검수가 끝난 뒤 메인 주소를 전환했습니다.</p>
-          <p>기존 홈에서는 냉동기와 공기조화기 등 장비별 메뉴가 상단에 나열돼 있었습니다. 새 홈은 실제 설치 현장을 먼저 보여주고, 제품 사진을 눌러 원하는 장비를 찾을 수 있게 구성했습니다. 기술자료실에서는 카탈로그와 사용설명서를 제품군별로 묶었습니다.</p>
-          <dl>
-            <div><dt>전환 기간</dt><dd>2026년 12월 29일 ~ 31일</dd></div>
-            <div><dt>총 작업 시간</dt><dd>약 11시간 (추정)</dd></div>
-            <div><dt>작업 범위</dt><dd>정보 구조 설계, UI 디자인, 개발, 콘텐츠 이전 및 배포</dd></div>
-            <div><dt>운영 개선</dt><dd>시공사례를 한 번 등록하면 홈과 관련 제품 페이지까지 자동으로 갱신</dd></div>
-          </dl>
-        </div>
-      </section>
-      <section class="flow" aria-labelledby="flow">
-        <div>
-          <h2 id="flow">제품 사양에서 시공사례까지</h2>
-          <p>공기조화기를 예로 들면, 제품 상세에서 모델별 사양과 카탈로그를 확인하고 실제 교체 공사 사진까지 볼 수 있습니다. 시공사례에서도 적용 제품으로 돌아가거나 바로 견적을 문의할 수 있게 연결했습니다.</p>
-          <p>모바일에서는 사진과 설명을 한 열로 배치하고, 스크롤해도 화면 상단에 견적문의 버튼이 남도록 했습니다.</p>
-        </div>
-        <figure>
-          <div class="screens">
-            <img loading="lazy" width="375" height="812" src="/bumyang/mobile-product.jpg" alt="공기조화기 제품 설명과 카탈로그 링크" />
-            <img loading="lazy" width="375" height="812" src="/bumyang/mobile-case.jpg" alt="덕양구청 공기조화기 필터 교체 사례와 관련 제품 링크" />
-          </div>
-          <figcaption>모바일 검수 화면 · 제품 상세와 시공사례</figcaption>
-        </figure>
-      </section>
-      <section class="overview" aria-labelledby="migration">
-        <h2 id="migration">관리 업무 간소화</h2>
-        <div>
-          <h3>한 번 등록하면 네 곳에 반영</h3>
-          <p>관리자가 현장 사진을 올리고 관련 제품을 선택해 시공사례를 공개하면 홈의 최신 사례, 시공사례 목록, 관련 제품 페이지, 회사소개의 실적 건수가 함께 갱신됩니다. 각 화면을 따로 수정하거나 사이트를 다시 배포할 필요가 없습니다.</p>
-          <h3>기존 계정으로 검색부터 복원까지</h3>
-          <p>기존 관리자 계정으로 로그인해 시공사례와 납품실적을 현장명이나 분류로 찾고 바로 수정할 수 있습니다. 새 자료는 비공개로 시작해 검토 후 공개하고, 이전한 자료를 실수로 삭제했을 때는 원본을 복원할 수 있습니다.</p>
-          <h3>공개 페이지 261개 검증</h3>
-          <p>메인 주소에서 새 홈페이지를 제공하면서 기존 게시판과 관리자 경로를 유지했습니다. 전환 후 공개 주소 261개 모두 정상 응답(HTTP 200)을 반환하는지 확인했습니다. 각 페이지의 대표 주소가 실제 주소와 일치하는지, 검색 차단 설정이 남아 있는지도 점검했습니다.</p>
-        </div>
-      </section>
-    </main>
-    <footer class="wrap"><span>© velopercat</span><a href="#top">맨 위로 ↑</a></footer>
-  </body>
-</html>
+      </a>
+    </section>
+  </main>
+</Site>

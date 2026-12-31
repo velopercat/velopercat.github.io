@@ -1,0 +1,60 @@
+---
+import { profile, portfolio } from '../data/site';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  page: 'home' | 'portfolio';
+}
+const { title, description, page } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const isHome = page === 'home';
+const image = new URL(isHome ? '/profile-share.png' : '/bumyang-share.webp', Astro.site);
+const structuredData = isHome ? {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  url: canonical.href,
+  mainEntity: { '@type': 'Person', name: profile.name, description, url: canonical.href, sameAs: [profile.github] },
+} : {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: portfolio.title,
+  description,
+  url: canonical.href,
+  author: { '@type': 'Person', name: profile.name, url: Astro.site?.href },
+};
+---
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" />
+    <meta property="og:type" content={isHome ? 'profile' : 'website'} />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:site_name" content={profile.name} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:alt" content={isHome ? 'velopercat' : '리뉴얼한 범양냉방코리아 홈페이지'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+  </head>
+  <body id="top">
+    <header>
+      <nav class="wrap" aria-label="주요 메뉴">
+        <a class="brand" href="/"><img src="/favicon.svg" width="34" height="34" alt="" />velopercat</a>
+        <a href="/" class:list={[isHome && 'current']} aria-current={isHome ? 'page' : undefined}>프로필</a>
+        <a href={portfolio.path} class:list={[!isHome && 'current']} aria-current={isHome ? undefined : 'page'}>포트폴리오</a>
+        <a class="github" href={profile.github} aria-label="GitHub 프로필">GitHub ↗</a>
+      </nav>
+    </header>
+    <slot />
+    <footer class="wrap"><span>© velopercat</span><a href="#top">맨 위로 ↑</a></footer>
+  </body>
+</html>

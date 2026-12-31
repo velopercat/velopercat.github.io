@@ -147,3 +147,32 @@ details p, .impact details p, .overview details p { margin-top: 10px; font-size:
   to { transform: translateY(var(--offset)); }
 }
 .zoom { overscroll-behavior: contain; }
+
+.profile-intro { display: grid; grid-template-columns: 1fr minmax(245px, 31%); gap: 6%; align-items: end; padding: 82px 0 56px; }
+.profile-intro h1 { margin-top: 0; }
+.profile-intro p { margin-top: 16px; color: var(--muted); font-size: clamp(18px, 2.15vw, 26px); line-height: 1.5; max-width: 25ch; }
+.contact-links { display: grid; gap: 10px; }
+.contact-links a { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; border: 1px solid var(--line); border-radius: 12px; padding: 12px 15px; font-size: 14px; font-weight: 650; }
+.contact-links a:hover { border-color: var(--blue); }
+.contact-links a span:first-child { font-size: 12px; color: var(--muted); width: 47px; }
+.contact-links a span:last-child { margin-left: auto; }
+.profile-services { padding: 32px 0 42px; border-block: 1px solid var(--line); }
+.profile-services ul { list-style: none; padding: 0; margin: 24px 0 16px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.profile-services li { background: #f2f6ff; border-radius: 14px; padding: 22px; }
+.profile-services p, .project-card p { color: var(--muted); line-height: 1.65; }
+.design-scope { font-size: 14px; }
+.featured { padding: 42px 0 55px; border-bottom: 1px solid var(--line); }
+.project-card { display: grid; grid-template-columns: minmax(0, 42%) 1fr; align-items: center; gap: 24px; margin-top: 22px; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+.project-card img { width: 100%; height: auto; }
+.project-card > div { padding: 18px 24px 18px 0; }
+.project-card > div > span { display: block; margin-top: 14px; font-weight: 650; color: var(--blue); }
+@media (max-width: 760px) {
+  nav .current { display: flex; }
+  nav .github { display: none; }
+  nav .current::before { display: none; }
+  nav .current { color: var(--blue); }
+  .profile-intro { grid-template-columns: 1fr; gap: 24px; padding: 44px 0 34px; }
+  .profile-services ul, .project-card { grid-template-columns: 1fr; }
+  .project-card { gap: 0; }
+  .project-card > div { padding: 20px; }
+}
