@@ -145,13 +145,6 @@ details p, .impact details p, .overview details p { margin-top: 10px; font-size:
 .category-links a:focus-visible { outline: 2px solid currentColor; outline-offset: -5px; }
 .portfolio-project { scroll-margin-top: 320px; }
 .portfolio-project .intro { padding-top: 38px; }
-.service-showcase { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 5%; align-items: center; background: #fff5f8; border: 1px solid #f4d9e5; border-radius: 22px; padding: 4%; }
-.service-showcase img { width: 100%; height: auto; border-radius: 12px; }
-.service-showcase p { color: var(--muted); line-height: 1.75; }
-.service-links { display: flex; flex-wrap: wrap; gap: 10px; padding: 0; margin: 20px 0 0; list-style: none; }
-.service-links a { display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid #f4d9e5; border-radius: 10px; background: white; font-size: 14px; font-weight: 650; }
-.service-links a:hover, .service-links span { color: #a32c60; }
-.service-links a:hover { border-color: currentColor; }
 @media (max-width: 760px) {
   .period { font-size: 11px; }
   .portfolio-index { padding-top: 34px; }
@@ -160,7 +153,6 @@ details p, .impact details p, .overview details p { margin-top: 10px; font-size:
   .category-links a { font-size: 14px; padding-top: 12px; }
   .portfolio-project { scroll-margin-top: 235px; }
   .portfolio-project .intro { padding-top: 28px; }
-  .service-showcase { grid-template-columns: 1fr; gap: 18px; padding: 5%; border-radius: 16px; }
   .impact { padding: 42px 0; }
   .impact p { font-size: 15px; }
   .metrics { padding: 20px 0; }

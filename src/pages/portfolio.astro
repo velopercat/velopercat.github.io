@@ -1,7 +1,8 @@
 ---
+import AllofCaseStudy from '../components/AllofCaseStudy.astro';
 import Comparison from '../components/Comparison.astro';
 import Site from '../layouts/Site.astro';
-import { allof, bumyang, portfolio, projects } from '../data/site';
+import { bumyang, portfolio, projects } from '../data/site';
 ---
 <Site title={portfolio.title + ' | velopercat'} description={portfolio.description} page="portfolio">
   <main class="wrap">
@@ -105,34 +106,7 @@ import { allof, bumyang, portfolio, projects } from '../data/site';
         </div>
       </section>
     </section>
-    <section id={allof.anchor} class="portfolio-project" aria-labelledby="allof-title">
-      <div class="intro">
-        <div>
-          <h2 class="project-title" id="allof-title">{allof.title}</h2>
-          <p>{allof.description}</p>
-        </div>
-      </div>
-      <div class="service-showcase">
-        <img src={allof.image} width="1200" height="630" alt="" loading="lazy" />
-        <div>
-          <h3 class="subsection-title">연프의 모든것</h3>
-          <p>첫 공개 아카이브는 한국 연애 예능을 다룹니다. 프로그램과 시즌을 찾아보고, 출연진·커플·촬영지·명대사와 공식 영상까지 이어서 볼 수 있습니다. 주요 콘텐츠는 영어로도 제공합니다.</p>
-          <ul class="service-links">
-            <li><a href={allof.url}>allof.kr 방문 <span aria-hidden="true">↗</span></a></li>
-            <li><a href={allof.datingUrl}>연프의 모든것 방문 <span aria-hidden="true">↗</span></a></li>
-          </ul>
-        </div>
-      </div>
-      <section class="overview" aria-labelledby="allof-operation">
-        <h3 class="section-title" id="allof-operation">제작과 운영</h3>
-        <div>
-          <h4 class="subsection-title">데이터를 한 곳에서 관리</h4>
-          <p>프로그램과 출연진 정보를 JSON으로 관리합니다. Astro로 빌드하면 같은 데이터에서 웹페이지, 사이트맵, AI용 텍스트 안내서(<code>llms.txt</code>), Markdown 문서가 함께 생성됩니다.</p>
-          <h4 class="subsection-title">콘텐츠 제작 도구</h4>
-          <p>블로그 글을 편집하고 썸네일과 카드뉴스를 PNG·ZIP으로 내보내는 내부 스튜디오를 만들었습니다. 포털, 공개 아카이브, 내부 스튜디오는 하나의 Astro 모노레포에서 관리합니다.</p>
-        </div>
-      </section>
-    </section>
+    <AllofCaseStudy />
   </main>
 </Site>
 

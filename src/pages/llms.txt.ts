@@ -22,6 +22,7 @@ export const GET: APIRoute = ({ site }) => {
     '',
     '- [' + bumyang.title + '](' + new URL(portfolio.path + '#' + bumyang.anchor, site) + ') — ' + bumyang.description + ' AS-IS와 TO-BE 비교, 검색 최적화 및 관리 업무 개선을 소개합니다.',
     '- [' + allof.title + '](' + new URL(portfolio.path + '#' + allof.anchor, site) + ') — ' + allof.description + ' [모든것 아카이브](' + allof.url + ')와 [연프의 모든것](' + allof.datingUrl + ')을 공개하고 있습니다.',
+    '  - 연프의 모든것을 Python에서 Astro 7으로 전환하며 정적 HTML 401개의 경로·DOM 일치와 내부 참조 12,943개를 검증했습니다. 한국어 31시즌, 영어 28시즌을 제공합니다.',
     '',
     '## 연락처',
     '',
