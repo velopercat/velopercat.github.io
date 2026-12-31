@@ -10,6 +10,7 @@ interface Props {
 const { title, description, page } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const isHome = page === 'home';
+const measurementId = 'G-Q7LM9WPPZM';
 const image = new URL(isHome ? '/profile-share.png' : bumyang.image, Astro.site);
 const structuredData = isHome ? {
   '@context': 'https://schema.org',
@@ -30,6 +31,19 @@ const structuredData = isHome ? {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {import.meta.env.PROD && (
+      <>
+        <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${measurementId}`}></script>
+        <script define:vars={{ measurementId }}>
+          window.dataLayer = window.dataLayer || [];
+          function gtag() {
+            window.dataLayer.push(arguments);
+          }
+          gtag('js', new Date());
+          gtag('config', measurementId);
+        </script>
+      </>
+    )}
     <title>{title}</title>
     <meta name="description" content={description} />
     {isHome && <meta name="google-site-verification" content="sHfBWIoCUOYFXJ3b0ulN8jp9jpD8SEW5Wpxvlk-UABA" />}
